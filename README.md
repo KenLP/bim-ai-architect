@@ -36,6 +36,10 @@ A second example: a read-only weekly check that compares element materials again
 
 <p align="center"><img src="docs/how-it-works-materials.svg" alt="A weekly materials check: the skill gives 7 sub-tasks to code, 4 to AI and 2 to people, and returns a brief for a read-only tool that never edits the model" width="100%"></p>
 
+**CAD → BIM (reference example).** This illustration shows how the skill would design a Revit add-in that turns legacy 2D drawings (DWG or scanned PDF) into a new 3D model for asset management. Code reads and measures the drawings. AI labels scanned symbols and suggests families from the library. A person enters missing heights and approves the locked spec before code builds the model in a new Revit file.
+
+<p align="center"><img src="docs/how-it-works-cad2bim.svg" alt="2D drawings to a new Revit model: the skill gives 10 sub-tasks to code, 2 to AI and 4 to people, and builds into a new file only after a person approves the locked spec" width="100%"></p>
+
 ## Quick start
 
 **Claude Code, as a plugin** (two commands inside a session):
