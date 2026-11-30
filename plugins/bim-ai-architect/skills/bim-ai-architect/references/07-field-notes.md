@@ -20,7 +20,7 @@ When an older version of this same system was reviewed against the checklist, th
 An LLM layer released separately was changed while the core test suite stayed green. That led to a compatibility check at wiring time; a layer that does not match falls back to the deterministic path. → `04` section 5.
 
 **Where the money goes.**
-One check run with the LLM enabled used about 28 thousand small-model tokens (roughly 0.05 USD). About 91% of that went to the diagnosis role, which changes no result at all. Without measuring per role, nobody would have seen it. → `06` LA9.
+One check run with the LLM enabled used about 28 thousand small-model tokens (a few US cents at the prices of the time; compare token counts, not prices). About 91% of that went to the diagnosis role, which changes no result at all. Without measuring per role, nobody would have seen it. → `06` LA9.
 
 **Do not loosen the validator to let an LLM case pass.**
 A set of 63 natural-language phrasings for the same group of rules: when a few cases failed, the right fix was the prompt. Loosening the validator means flipping verdicts somewhere else. → `06` SM2.

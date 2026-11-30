@@ -100,7 +100,7 @@ All under [`plugins/bim-ai-architect/skills/bim-ai-architect/`](plugins/bim-ai-a
 | `SKILL.md` | Entry point: the three modes, the six-step design procedure, the ten rules |
 | `references/01-rubric.md` | Six stages, seven questions, a two-axis matrix, the architecture ladder |
 | `references/02-patterns.md` | Ten ways to combine code and AI (interpret-then-execute, compiler, rules-first with AI for the remainder, propose-check-choose, write gate, and more) |
-| `references/03-task-catalog.md` | Nearly 60 common BIM tasks, each with a recommended mode and pattern |
+| `references/03-task-catalog.md` | Over 60 common BIM tasks, each with a recommended mode and pattern |
 | `references/04-contracts-guardrails.md` | The five contracts, the write gate, BIM-specific traps (units, IDs, type vs instance, model size), rules for bolting an LLM onto a deterministic core |
 | `references/05-evals-cost.md` | Planted-defect models, gold sets, live runs, metrics, cost levers, a maturity ladder |
 | `references/06-anti-patterns.md` | 53 coded anti-patterns with severity, plus five path traces to run during a review |

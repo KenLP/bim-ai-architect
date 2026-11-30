@@ -53,11 +53,11 @@ brief / drawings ──A──▶ intermediate spec (DSL with a schema) ──D 
 ## P4. Propose → Check → Choose (generate and test)
 
 ```
-problem ──A or solver──▶ N options ──D validator──▶ valid options + scores ──Human or D policy──▶ choose
+problem ──solver/grammar (D), fed by A's intent──▶ N options ──D validator──▶ valid options + scores ──Human or D policy──▶ choose
 ```
 - **Use when:** the solution space is large but *checking one solution is cheap* (clash resolution, routing, floor layout).
-- **Who generates:** the space can be enumerated or a solver exists → D generates and scores; only otherwise does A generate. See `01-rubric.md`, section "Who generates the options?".
-- **Contract:** an option is data (a change delta), and the validator returns the reason for rejecting it. Only options that pass the validator reach a person. The choice belongs to a person, or to a D policy table a person approved; A may rank and explain, not choose.
+- **Who generates:** the space can be enumerated or a solver exists → D generates and scores; otherwise A only proposes intents or parameter deltas from closed enums (never coordinates) for a solver/grammar (D). See `01-rubric.md`, section "Who generates the options?".
+- **Contract:** an option is data (a change delta), and the validator returns the reason for rejecting it. Only options that pass the validator reach a person. The choice belongs to a person, or to a D policy table a person approved; A may explain; it never ranks or chooses. Without configured scoring, D returns the valid options unranked and a person chooses.
 - **Trap:** trusting an option that A claims has "no clashes left". Check it with real geometry, ideally previewed on the model, before writing.
 
 ## P5. Rules first, A for the remainder (cascade + ratchet)
@@ -79,7 +79,8 @@ D engine ──▶ Finding (rule_id, element_id, measured value, threshold, stat
 ```
 - **Use when:** inspection reports, summaries for management, drafting issues/RFIs.
 - **Contract:** a standard verdict record (see "Finding" in `04-contracts-guardrails.md`). A receives the record and may only *rephrase* it.
-- **Rule:** every number and status in the text must trace back to a field of a Finding. This can be checked by machine: extract the numbers from the answer and compare them with the source data.
+- **Rule:** every number, comparison and status in the text must trace back to a record (a Finding, measurement or score); a pass/fail or verdict claim must trace back to a Finding. This can be checked by machine: extract the numbers from the answer and compare them with the source data.
+- **How:** A writes text with typed slots (`{option_B.sun_hours}`) that D fills from the records, and D rejects any digit outside a slot. Comparisons ("higher", "lower", "within tolerance"), rankings and statuses are slots too, rendered by D from the records. This way A cannot swap options or reverse a conclusion; A only connects the sentences.
 - **Trap:** A "helpfully rounds", sums totals on its own, or turns "needs review" into "compliant" to keep it short.
 
 ## P7. Agent + deterministic tools + recipes

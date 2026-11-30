@@ -37,7 +37,8 @@ The D part is checked with unit tests. The A part is checked with evals. Without
 | D verdicts | Recall and precision on the planted-defect model; number of `missing_data` cases |
 | Model generation | Share of specs valid on the first attempt; read-back deviation from the spec; share of the user's wishes met; how different the options are from each other; hours of manual editing after generation |
 | Automatic fixes | Share of fixes that introduce no new defect; rounds needed to converge |
-| Presentation | Share of numbers in the text that trace back to a Finding (must be 100%) |
+| Presentation | Share of numbers and claims in the text that trace back to a record (a Finding, measurement or score), which must be 100%; a pass/fail or verdict claim must trace back to a Finding. For memos and summaries: the approver's corrections of fact, counted separately from style edits, against a D-template baseline |
+| Merging sources | Recall on known conflicting pairs; share of claims with ambiguous scope; false merges |
 | The whole chain | Task completion rate, time, cost per run |
 
 Before optimising, measure a **baseline**: (a) D only, no A; (b) one LLM call, no agent. Many features that "need an agent" turn out to be covered by the baseline.
@@ -55,6 +56,7 @@ Before optimising, measure a **baseline**: (a) D only, no A; (b) one LLM call, n
 | Prompt caching | Put the fixed part (schema, catalogs, instructions) at the start of the prompt so it can be cached |
 | Batch processing | Work that needs no immediate answer (overnight classification, rule authoring) goes through batch |
 | Agent limits | Caps on rounds and tokens, and a stop condition D can check |
+| Event-driven recompute | The live path calls no LLM: A work runs once when its inputs change (documents, targets); every edit is recomputed by D only; an edit that brings an input D cannot map (a new family, an unknown name) marks the affected results stale and queues A or a person outside the live path; nothing stale is published |
 
 Model prices and names change often: look up the provider's documentation at design time, and do not hard-code them into the architecture.
 

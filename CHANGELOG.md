@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.2.1 (2026-11)
+
+Tested on four Forma extension ideas (zoning check, text-to-massing, analysis memo, competition brief targets).
+
+- Fix: the skill no longer reads an empty argument when invoked without text after its name; mode is chosen from the user's request.
+- Catalog: five new rows (zoning/planning limit checks, environmental and performance analysis, ranking options against several criteria, generating options and adding them to the platform).
+- Rule pack: how a quantity is measured (datum, what counts toward GFA/FAR, where a setback is measured from) is written next to the threshold and approved by a person.
+- Quotes from real PDFs: both sides are normalised before the substring check; table quotes are checked with their headers and cited by cell; sums are quoted part by part with D doing the arithmetic.
+- Write gate: two more cases, adding a parallel option (create-only ChangeSet with de-duplication) and saving approved configuration (versioned, bound to a hash).
+- Event-driven runs: a recompute on every change keeps LLM calls off the live path.
+- Matching the same requirement across sources: shared key (metric + scope) with an `ambiguous_scope` exit; recall on conflicting pairs is measured.
+- Traceable numbers: A writes text with typed slots that D fills; D rejects any digit outside a slot.
+- Prose quality: memos and summaries are measured by the approver's edit rate against a D-template baseline.
+- Scale and storeys from scans: D proposes scale candidates, a person confirms a reference distance, D cross-checks and gives `manual_review` on mismatch; stacking sheets uses person-picked control points with a residual check. New catalog row.
+- Counting: compound catalog modes ("D scores, Human chooses", "Human declares, D computes") are split into a D row and a Human row before the brief's split line is counted.
+- Stages: generating options or geometry belongs to Decide; assembling and validating the final spec or ChangeSet belongs to Write, before the gate.
+- Cross-reviewed by a model from another vendor; findings checked against the files before fixing.
+  - Claims in slots: comparisons, rankings and statuses are filled by D, not written by A.
+  - Storey stacking and coverage: independent check point, and a list of which storeys were built.
+  - Zoning applicability: each boundary segment carries its role; unclear control gives `manual_review`.
+  - Create-only writes: dependents are checked before the preview.
+  - Analysis results carry the geometry revision and region; incomparable results are reported as such.
+  - Ranking configuration is versioned together, and a person or an approved D policy chooses. A no longer ranks; without configured scoring, D returns the options unranked.
+  - `ambiguous_scope` is a clarification reason; nested and overlapping scopes; false merges measured.
+  - Statuses: `needs_clarification` carries a `reason`; `stale` is a flag, not a status; `manual_review` for non-verdict records; `origin` is unchanged on approval.
+  - Quote normalisation keeps meaning, mixed PDFs, vertical data on plans, unresolved library matches.
+
 ## 0.2.0 (2026-11)
 
 Generalised after running the skill on drawings-to-BIM, materials checking, IFC Q&A, CDE issue handling and cost estimating.

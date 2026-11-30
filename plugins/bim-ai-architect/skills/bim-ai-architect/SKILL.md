@@ -11,12 +11,12 @@ Reply in the language the user writes in. Keep technical terms in English. Symbo
 
 ## Choosing a mode
 
-Read `$ARGUMENTS` and the context, then pick one:
+Read the user's request (including any text typed after the skill name, for example `/bim-ai-architect review`) and the context, then pick one. Choose by the deliverable the user wants; existing code is input to either mode.
 
 | Mode | When | Result |
 |---|---|---|
 | **design** (default) | The user has an idea or a request for a new app or a new feature | Architecture Brief |
-| **review** | Code or a design already exists; `$ARGUMENTS` starts with `review`, or the user asks for an inspection/assessment | A violations report based on `references/06-anti-patterns.md` |
+| **review** | The user wants an assessment of existing code or a design; the request starts with `review`, or the user asks for an inspection/assessment | A violations report based on `references/06-anti-patterns.md` |
 | **ask** | A narrow question ("should task X use an LLM?") | A short answer: mode + reason + pattern + trap. No brief |
 
 ## Design mode: six steps
@@ -37,11 +37,11 @@ If the open folder **is the repo of the app being designed**, read its README/CL
 If an answer is missing but you can still proceed, record it as a marked assumption in the brief and carry on.
 
 ### Step 2. Break it into sub-tasks along the six stages
-**Read → Interpret → Judge → Decide → Write → Present**, plus a **Design-time** group for work done once before anything runs (authoring rules, building lookup tables). Each sub-task is small enough to have one input and one output you can name. Usually 6-15 sub-tasks; more is normal once H rows are split. Look up familiar BIM tasks in `references/03-task-catalog.md`.
+**Read → Interpret → Judge → Decide → Write → Present**, plus a **Design-time** group for work done once before anything runs (authoring rules, building lookup tables). Producing options or the geometric spec (solver, grammar) belongs to **Decide**; validating and locking the spec or ChangeSet, then compiling or writing it, belongs to **Write**. Each sub-task is small enough to have one input and one output you can name. Usually 6-15 sub-tasks; more is normal once H rows are split. Look up familiar BIM tasks in `references/03-task-catalog.md`.
 
-The catalog marks many tasks H because they are coarse-grained. When breaking them down, split H into separate A, D and Human rows where you can; keep a single H row only when the parts cannot be told apart as steps (one interaction in which a person edits A's draft as it is produced). When in doubt, split. When counting the split, each row counts under the mode written on it: an A row next to a Human approval row is two rows, not one H.
+The catalog marks many tasks H because they are coarse-grained. When breaking them down, split H into separate A, D and Human rows where you can; keep a single H row only when the parts cannot be told apart as steps (one interaction in which a person edits A's draft as it is produced). When in doubt, split. When counting the split, each row counts under the mode written on it: an A row next to a Human approval row is two rows, not one H. Catalog modes such as "D scores, Human chooses" or "Human declares, D computes" are split the same way: one D row and one Human row. The brief's split line counts rows after splitting, so H appears only for rows kept whole.
 
-If the app runs in several ways (interactive chat, scheduled job, design-time step), break down and draw the flow separately for each.
+If the app runs in several ways (interactive chat, scheduled job, design-time step, event-driven recompute whenever a model or proposal changes), break down and draw the flow separately for each.
 
 ### Step 3. Score each sub-task
 Apply the seven questions in `references/01-rubric.md` (read that file before scoring). Record the results in the task-split table: sub-task · stage · mode · reason (which Q) · output contract · how it is checked. Where you depart from the catalog, give the reason.
@@ -97,7 +97,7 @@ Deliberate exception: in a sandbox/prototype, A may do all of the work in order 
 |---|---|---|
 | `references/01-rubric.md` | Six stages, seven questions, two-axis matrix, architecture ladder | Always at Step 3 and in ask mode |
 | `references/02-patterns.md` | Ten A+D combination patterns, three reference architectures | Step 4 |
-| `references/03-task-catalog.md` | Lookup of nearly 60 BIM tasks → mode + pattern | Step 2, ask mode |
+| `references/03-task-catalog.md` | Lookup of over 60 BIM tasks → mode + pattern | Step 2, ask mode |
 | `references/04-contracts-guardrails.md` | Five contracts, write gate, BIM traps (units, IDs, type/instance…), layer boundaries, rules for an add-on AI layer, tool design | Steps 4-5 |
 | `references/05-evals-cost.md` | Planted-defect models, gold sets, live runs, metrics, cost, run records, maturity ladder | Step 5 |
 | `references/06-anti-patterns.md` | Checklist of coded violations with severity, the five path traces | Review mode; self-check before delivering |

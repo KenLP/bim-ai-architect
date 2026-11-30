@@ -20,8 +20,8 @@ Break the app along this chain first, then score each sub-task.
 | 1. **Read** | What does the model/CDE/document set contain? | D (adapter, query) | Unstructured source: text (text PDF, email) → A extracts against a schema, with quotes (when the extraction is rule authoring, record its stage as Design-time; the Read step is then only D parsing); images (scans, photos) → D extracts and issues IDs, A labels |
 | 2. **Interpret** | What does the user / the text mean? | A | Commands with a fixed syntax already (form, CLI, preset) → D |
 | 3. **Judge** | Compliant or not? How much? Where? | D | Purely qualitative criteria ("a sensible layout") → A gathers evidence, Human decides, status `manual_review`; it is not called "compliance" |
-| 4. **Decide** | What to do with the result? Which item to fix, in what order? | H (D policy table, A proposes) | Few options, all enumerated → D |
-| 5. **Write** | Change the model/CDE | D + approval gate | No exceptions |
+| 4. **Decide** | What to do with the result? Which item to fix, in what order? Or generate options/geometry (solver, grammar) | H (D policy table, A proposes) | Few options, all enumerated → D |
+| 5. **Write** | Change the model/CDE; assemble and validate the final spec or ChangeSet, then the gate | D + approval gate | No exceptions |
 | 6. **Present** | Explain, report, draft correspondence | A writes the words over D's numbers | Fixed report template → D renders the template |
 
 Work done once before anything runs (authoring rules from text, building a lookup table) does not belong to the six stages above; record its stage as **Design-time** and score it like any other sub-task. The modes in this table are defaults per stage; when the task catalog has a row for the specific task, its split wins over the default. Splitting a catalog H row into separate A, D and Human rows is following the catalog, not departing from it.
@@ -48,7 +48,7 @@ Natural-language questions, regulation clauses, design briefs, carelessly named 
 - Unverifiable, high consequence → **Human approves**, A only drafts.
 - Unverifiable, low consequence → **A**, labelled "AI suggestion".
 
-**Who generates the options?** When the job is proposing solutions (floor layouts, pipe routes, clash resolutions), also ask: can the solution space be *enumerated* or *solved with a solver*? Yes → D generates and scores; A only interprets the input requirements and explains the result. No (too large, or the criteria cannot be formalised) → A generates many options, D filters them with a validator, and a high rejection rate is accepted.
+**Who generates the options?** When the job is proposing solutions (floor layouts, pipe routes, clash resolutions), also ask: can the solution space be *enumerated* or *solved with a solver*? Yes → D generates and scores; A only interprets the input requirements and explains the result. No (too large, or the criteria cannot be formalised) → A proposes only intents or parameter deltas from closed enums, never coordinates; a solver or grammar (D) produces the geometry options, D filters them with a validator, and a high rejection rate is accepted.
 Preference weights (light versus space, feng shui criteria) belong to a person or to configuration. A may *pick a preset* from a closed enum based on what the user said; A never sets weights itself. A stated requirement is a hard constraint that can make the result `infeasible`; it becomes a soft preference only when the person says so.
 
 **Sources disagree?** When the same requirement comes from several sources (specification, client feedback, revisions, lookup tables), A extracts each with its quote; D detects conflicts and superseded items; the order of precedence is configuration a person decides. A never picks the winning source. The same holds for data: when two sources give the same quantity or geometry (an exported quantity and a computed one, a DWG and a scan), D reports both and the mismatch; which one wins is configuration.
@@ -87,7 +87,7 @@ Thousands of elements or more → **A writes once, D runs N times**. A produces 
 | "every project names families differently" | A classifies + cache → D | Long tail |
 | "fix the model automatically" | D + gate, A proposes | Write path |
 | "from DWG drawings, scanned PDFs or photos" | D reads and extracts (parse DWG; vectorise + OCR images); A labels what D extracted → schema → D builds | Unstructured; A labels, D measures |
-| "propose options", "optimise" | D generates if the space can be enumerated or solved; otherwise A generates → D checks → Human chooses | Search space, verifiable |
+| "propose options", "optimise" | D generates if the space can be enumerated or solved; otherwise A proposes intents/parameter deltas → solver/grammar (D) generates geometry → D checks → Human chooses | Search space, verifiable |
 | "explain", "summarise", "draft an RFI" | A, numbers injected from D | Language |
 | "100,000 elements", "runs nightly" | D runs, A only in configuration | Volume, cost |
 | "the client will sign off the result" | D + Human | Accountability |
