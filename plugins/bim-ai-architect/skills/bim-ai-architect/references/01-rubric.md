@@ -96,6 +96,7 @@ Thousands of elements or more → **A writes once, D runs N times**. A produces 
 
 Only after splitting D/A do you choose the shape of the A part:
 
+0. **No AI**: when the split has no A sub-task. This is the cheapest and most testable rung; say it plainly.
 1. **One LLM call** with structured output: enough for most Interpret and Present work.
 2. **A fixed workflow** (chain, routing, parallel): when the steps are known in advance. Easy to test, easy to measure.
 3. **An agent** (a loop that picks its own tools): only when the number and order of steps are unknown in advance, and there is a checkable stop signal.

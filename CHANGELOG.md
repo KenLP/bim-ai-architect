@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.2 (2026-11)
+
+Tested on 26 cases written by a model from another vendor, run blind and graded against its expectations (mode 26/26, 82% of required points, one red flag).
+
+- Read-only apps: a new write shape, **none**, for apps that only show results to their own users (a dashboard is not a send); moving or renaming files in another system counts as a write there.
+- "No AI needed": if every sub-task is deterministic, the skill says so first and delivers a short brief with zero LLM calls; the ladder gains rung 0 (No AI); out-of-scope requests get a brief answer, not a brief.
+- Coverage: every roll-up or report lists what was checked, what was not, and why; a summary is never green while coverage is incomplete.
+- Autonomy policy: a new app starts with an empty policy, so everything needs a person until approved cases exist.
+- Review mode: when only a snippet is given, what it cannot show is "not visible in the snippet", never "absent".
+- No-egress constraint: the boundary covers embeddings, telemetry, crash reports and fallback providers, not only the LLM call.
+- Send gate: the preview shows recipients, attachments and link access; the message ID is recorded and an unknown delivery state is never resent automatically.
+- Sandbox exception: geometry, IDs and numbers still come from D when a D step is cheap.
+- Point clouds are treated like images and drawings: A labels, D measures.
+- Re-run fixes: the sandbox exception never shows an LLM pass/fail opinion as a status, badge or colour on a shared screen; the no-egress constraint also covers backups and per-project access to a shared index.
+
 ## 0.2.1 (2026-11)
 
 Tested on four Forma extension ideas (zoning check, text-to-massing, analysis memo, competition brief targets).

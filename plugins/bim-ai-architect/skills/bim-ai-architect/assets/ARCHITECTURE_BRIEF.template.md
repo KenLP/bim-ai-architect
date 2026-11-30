@@ -35,7 +35,7 @@ One diagram per way of running (interactive chat, scheduled job, design-time ste
 ```
 
 Patterns used: <P1…P10, and where each one is used>.
-Rung of the A part: <one call | workflow | agent | multi-agent>, because <reason; what the lower rung lacks>.
+Rung of the A part: <none | one call | workflow | agent | multi-agent>, because <reason; what the lower rung lacks>.
 
 ## 4. Contracts
 
@@ -57,7 +57,7 @@ ID decision: <which stable ID is the key>.
 
 The same gates as `references/04-contracts-guardrails.md` section 2. Give a reason for any gate you drop.
 
-Pick the shape of the write, then read the table for that shape: **change an existing model** (ChangeSet, one transaction; creating new elements in it included) · **build a new file** (locked spec with a hash → copy of the seed → new file, never the live model; approval token bound to the spec hash) · **only send results** (preview, an approver or a send policy, a log). Adding a parallel option is a variant of "change an existing model"; saved configuration follows the versioning rule in `04` section 2. A parallel option adds rows for "de-duplication key" and "dependents checked". Saved configuration records: draft, approval bound to its hash, activation checked against the active version, previous version kept.
+Pick the shape of the write, then read the table for that shape: **change an existing model** (ChangeSet, one transaction; creating new elements in it included) · **build a new file** (locked spec with a hash → copy of the seed → new file, never the live model; approval token bound to the spec hash) · **only send results** (preview, an approver or a send policy, a log) · **none** (read-only; keep only the run record and delete the gate table). Adding a parallel option is a variant of "change an existing model"; saved configuration follows the versioning rule in `04` section 2. A parallel option adds rows for "de-duplication key" and "dependents checked". Saved configuration records: draft, approval bound to its hash, activation checked against the active version, previous version kept.
 
 | Gate | Present? | How |
 |---|---|---|

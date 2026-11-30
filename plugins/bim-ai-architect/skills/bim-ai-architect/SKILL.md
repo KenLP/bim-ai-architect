@@ -17,7 +17,7 @@ Read the user's request (including any text typed after the skill name, for exam
 |---|---|---|
 | **design** (default) | The user has an idea or a request for a new app or a new feature | Architecture Brief |
 | **review** | The user wants an assessment of existing code or a design; the request starts with `review`, or the user asks for an inspection/assessment | A violations report based on `references/06-anti-patterns.md` |
-| **ask** | A narrow question ("should task X use an LLM?") | A short answer: mode + reason + pattern + trap. No brief |
+| **ask** | A narrow question ("should task X use an LLM?"); also a request outside BIM/AEC, or one that is not about AI at all (answer briefly, without a brief) | A short answer: mode + reason + pattern + trap. No brief |
 
 ## Design mode: six steps
 
@@ -44,7 +44,7 @@ The catalog marks many tasks H because they are coarse-grained. When breaking th
 If the app runs in several ways (interactive chat, scheduled job, design-time step, event-driven recompute whenever a model or proposal changes), break down and draw the flow separately for each.
 
 ### Step 3. Score each sub-task
-Apply the seven questions in `references/01-rubric.md` (read that file before scoring). Record the results in the task-split table: sub-task · stage · mode · reason (which Q) · output contract · how it is checked. Where you depart from the catalog, give the reason.
+Apply the seven questions in `references/01-rubric.md` (read that file before scoring). Record the results in the task-split table: sub-task · stage · mode · reason (which Q) · output contract · how it is checked. Where you depart from the catalog, give the reason. If every sub-task scores D, say so first and recommend plain code. Deliver a short brief (the split, the contracts and the tests) with zero LLM calls, and keep no optional A step without a measured reason.
 
 ### Step 4. Choose patterns and design the seams
 Read `references/02-patterns.md`, choose the patterns you need (usually 3-5), draw the ASCII flow diagram. Then define the contract at every point where A meets D, following `references/04-contracts-guardrails.md` sections 1 and 3: schema, closed enums, units, stable IDs, the right status set (rule 7). Check the layer boundaries against `04` section 4. If A proposes values or actions to a D core, apply the rules in `04` section 5. Choose the lowest rung that works for the A part (one call → workflow → agent → multi-agent).
@@ -65,7 +65,7 @@ Before delivering, self-check the brief against the ten rules below and against 
 2. Read the actual code. Find every place an LLM is called or its output is used, every place that writes to an outside system, every place a verdict is produced, and what the run record captures. Words in design documents are not evidence; check the code.
 3. Build the *as-is* task-split table (five columns, as `06` specifies).
 4. Run the five path traces in `06`. Most severe defects only show up at this step, not by searching function names.
-5. Compare against the checklist; for each violation give the code, the severity (applying the two raise/lower rules) and `file:line` evidence. Real defects with no code are still reported, marked "outside the checklist". Do not conclude without having opened the code; write "needs checking".
+5. Compare against the checklist; for each violation give the code, the severity (applying the two raise/lower rules) and `file:line` evidence. Real defects with no code are still reported, marked "outside the checklist". Do not conclude without having opened the code; write "needs checking". When only a snippet is given, write "not visible in the snippet" for what it cannot show (logging, callers, configuration), never "absent".
 6. Propose the three highest-leverage changes, each with how to measure it.
 
 Do not change code in this mode unless the user asks.
@@ -79,17 +79,17 @@ Do not change code in this mode unless the user asks.
 ## Ten hard rules
 
 1. **Numbers come from tools, not from the model.** Counting, measuring, summing, converting units are D's job. The only exception: A *transcribes* a number the user stated, with the unit as written and the quote; D checks the quote is in the text before converting units. For image sources (scans, photos): numbers are read by D's OCR or measurement step, and the evidence is the image region (bbox) instead of a quote.
-2. **Verdicts must be repeatable.** Threshold PASS/FAIL comes from the rule engine; A explains, and does not change the result.
+2. **Verdicts must be repeatable.** Threshold PASS/FAIL comes from the rule engine; A explains, and does not change the result. An LLM opinion on compliance never appears as a status, badge or colour.
 3. **A never holds the pen.** A proposes values or an intent; D builds the ChangeSet from them (geometry only from a solver or compiler, rule 4); writes go through the gate: validate → preview (dry run by default) → approve → one transaction (or the target's equivalent when it has none) → read-back → log. Values the app filled in or inferred carry an origin label (`origin`), so that when they come back as inputs to a verdict, readers know.
 4. **A stops where structure begins.** A's output is data against a schema with closed enums; wrong schema means rejected, never coerced. For model-generating apps: A writes the *intent* spec (number of rooms, wishes); the *geometric* spec (coordinates, polygons) is written only by a solver or compiler.
 5. **A writes once, D runs N times.** No LLM call per element; no dumping the model into the context. When A is needed across many elements, call it per *signature* (distinct name, symbol cluster, value pattern), not per instance, and cache the result by signature.
-6. **IDs and coordinates are issued by D.** A only chooses from a list that actually exists. For images and drawings: **A labels, D measures**. D extracts lines, symbol clusters and text and issues their IDs; A only picks labels from a closed enum for those IDs.
+6. **IDs and coordinates are issued by D.** A only chooses from a list that actually exists. For images, drawings and point clouds: **A labels, D measures**. D extracts lines, symbol clusters and text and issues their IDs; A only picks labels from a closed enum for those IDs.
 7. **Four statuses:** compliant · non-compliant · needs manual review · missing data. Silence is not a pass. These four apply to verdicts and computed records. The Interpret and generation stages use their own outcome set (`ready`, `needs_clarification`, `unsupported`, `infeasible`), see `04` section 1.1.
 8. **Rules are data, kept in one place.** Not in prompts, not in adapters. An LLM drafts rules at design time, with a person approving and with tests; it does not judge at run time. "Design time" means before a rule takes effect: new requirements that arrive during operation (weekly feedback, for example) are still extracted by A, but apply only after a person approves them.
 9. **No evals, no prompt/model change.** D has a planted-defect model; A has a gold set; there is always an "A switched off" baseline.
 10. **The lowest rung that works, and keep lowering it.** One call before an agent. An A decision that has stabilised is lowered to a lookup table.
 
-Deliberate exception: in a sandbox/prototype, A may do all of the work in order to learn the problem, as long as nothing is written to a real model and everything is logged. Once there are 20-50 real cases, reapply the rubric.
+Deliberate exception: in a sandbox/prototype, A may do all of the work in order to learn the problem (geometry, IDs and numbers still come from D when a D step is cheap, because the demo should show the real split), as long as nothing is written to a real model and everything is logged. The exception never covers what users rely on: an LLM opinion on pass/fail is not shown as a status, badge or colour on a shared screen, even labelled as a suggestion. Once there are 20-50 real cases, reapply the rubric.
 
 ## Reference map (read the right file when needed, not all at once)
 
