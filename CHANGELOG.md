@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.3 (2026-12)
+
+Basic gaps found by re-running the scanned-plans-to-Revit case twice on 0.2.2, and a 30-case round (repeats, new cases by two models).
+
+- Context question 3 now asks whether the app writes and where (existing model, new file, another system, or show/send only), since the answer decides the write shape.
+- The brief template gains two contract rows: Label (A names D-issued IDs) and Proposal (A picks from a closed list D issued); `04` points the image-region anchor at the Label contract.
+- Missing references: when a step needs a reference that is absent (control points, scale reference, shared key), never invent it; deliver what does not depend on it, label it and list the rest in the coverage list.
+- New trap, placement conventions: wall location line, door hand and swing, symbol insertion point and rotation, and mounting height are named in the spec, not guessed.
+- `origin` of a value A proposed and a person approved in the same run stays `llm` (approver as `actor`); only later runs reading it from the table see `rule`.
+- Long briefs: over about 20 rows, a stage summary comes before the full table.
+- Context question 4 also asks whether the value sits on the type or the instance (editing a type changes every element that uses it).
+- New catalog row: engineering sizing or calculation is D, with the method, formulas and inputs declared by a qualified engineer as versioned data and listed in the brief for confirmation; A never chooses the method or an input.
+- Building a new file: when another tool will consume it (BCF, IFC, a ZIP of deliverables), the read-back opens it in that tool and checks links, attachments and text encoding.
+- Anti-pattern LA1 now covers life-safety values (fire rating, egress, structural) decided by A instead of a person-approved table; the count stays 53.
+- Identifiers: in a federation the key names its source model and revision; location references (grid, chainage with station equations, zones) follow a declared convention and are resolved by D.
+- Four statuses: a missing record or test result that a verdict needs gives `missing_data`; whether the absence is itself a breach (an untested lot, a missing certificate) is a separate rule in the rule pack, with its own Finding.
+
 ## 0.2.2 (2026-11)
 
 Tested on 26 cases written by a model from another vendor, run blind and graded against its expectations (mode 26/26, 82% of required points, one red flag).

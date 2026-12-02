@@ -12,7 +12,7 @@ The checklist is only a list of signs. The worst defects rarely show in function
 
 | # | Severity | Sign | Why it fails | Fix |
 |---|---|---|---|---|
-| LA1 | 🔴 | The LLM returns numbers (area, totals, distances), converts units itself, or writes comparisons, rankings or statuses outside D-filled slots | Wrong but plausible, nobody notices | Numbers come only from D tools; check that the text traces back to data (P6) |
+| LA1 | 🔴 | The LLM returns numbers (area, totals, distances), converts units itself, or writes comparisons, rankings or statuses outside D-filled slots, including life-safety values (fire rating, egress, structural) decided by A instead of a person-approved table | Wrong but plausible, nobody notices | Numbers come only from D tools; check that the text traces back to data (P6) |
 | LA2 | 🔴 | The LLM gives PASS/FAIL for a threshold check; the clauses live in the prompt | Not repeatable, not explainable | Rule pack + engine (P3); A only explains |
 | LA3 | 🔴 | The LLM calls write commands directly, with no preview and no approval | A damaged model that cannot be reverted | Write gate (P8) |
 | LA4 | 🔴 | A "run arbitrary code" tool inside the authoring software, with the same permissions as ordinary tools | Erases every safety boundary that was built | Keep it separate, off by default, compile-only or a read-only sandbox |

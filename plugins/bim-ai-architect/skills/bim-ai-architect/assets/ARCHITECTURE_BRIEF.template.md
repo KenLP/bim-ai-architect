@@ -24,6 +24,7 @@ When adding to an existing system, start with two lists, each line with a path: 
 | 1 | | Read / Interpret / Judge / Decide / Write / Present / Design-time | | | | |
 
 Expected split: <x> D sub-tasks · <y> A · <z> H · <n> Human.
+Table over about 20 rows: put a stage summary first (one line per stage: count per mode + the one decision that matters), then the full table.
 (Counted after splitting; a mixed row such as "D scores, Human chooses" is two rows.)
 
 ## 3. Flow diagram
@@ -44,6 +45,8 @@ Delete the rows you do not use.
 | Contract | From → to | Main fields | Schema owner | Validated by |
 |---|---|---|---|---|
 | QuerySpec / Intent | A → D | | | |
+| Label (A names D-issued IDs: image regions, symbol clusters, point-cloud segments, unfamiliar names) | A → D | | | |
+| Proposal (A picks from a closed list D issued: family, code, preset) | A → D | | | |
 | Intermediate spec | A → compiler | | | |
 | Rule pack | Human+A → engine | | | |
 | Finding | engine → everywhere | | | |

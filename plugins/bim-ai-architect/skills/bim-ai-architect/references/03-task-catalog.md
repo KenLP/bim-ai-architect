@@ -65,6 +65,7 @@ Look the sub-task up here before scoring it yourself. "Mode" column: **D** deter
 | Create views, sheets, schedules, tags | D | Recipe/template. A only interprets intent ("make the typical floor plan set") | P1 + P7 |
 | MEP routing, clash avoidance | H | Routing algorithm; A only picks a strategy preset from a closed enum; parameters are configuration | P4 |
 | Create a parametric family | H | A → parameter spec; D builds; read-back of dimensions | P2 |
+| Engineering sizing or calculation (pump head, duct size, member check) | D | The method, formulas and the inputs it needs are declared by a qualified engineer as versioned, rule-pack-like data; D computes with a tested engine; the brief lists each input for the engineer to confirm; A never chooses the method or an input value | P3 |
 
 ## Documents, communication, process
 
